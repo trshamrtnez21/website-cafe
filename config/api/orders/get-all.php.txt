@@ -1,0 +1,15 @@
+<?php
+require_once '../../config/config.php';
+
+$stmt = $pdo->query('SELECT * FROM orders ORDER BY created_at DESC');
+$orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Get items for each order
+foreach ($orders as &$order) {
+    $stmt = $pdo->prepare('SELECT * FROM order_items WHERE order_id = ?');
+    $stmt->execute([$order['id']]);
+    $order['items'] = $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+sendJSON(['success' => true, 'data' => $orders], 200);
+?>

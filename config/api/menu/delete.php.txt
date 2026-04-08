@@ -1,0 +1,27 @@
+<?php
+require_once '../../config/config.php';
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    sendJSON(['error' => 'Invalid request method'], 400);
+}
+
+$data = json_decode(file_get_contents('php://input'), true);
+
+if (!isset($data['name'])) {
+    sendJSON(['error' => 'Missing item name'], 400);
+}
+
+$stmt = $pdo->prepare('DELETE FROM custom_menu_items WHERE name = ?');
+
+try {
+    $stmt->execute([$data['name']]);
+    
+    if ($stmt->rowCount() === 0) {
+        sendJSON(['error' => 'Item not found'], 404);
+    }
+    
+    sendJSON(['success' => true, 'message' => 'Item deleted successfully'], 200);
+} catch (PDOException $e) {
+    sendJSON(['error' => 'Failed to delete item'], 500);
+}
+?>

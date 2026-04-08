@@ -1,0 +1,22 @@
+<?php
+require_once '../../config/config.php';
+
+$category = $_GET['category'] ?? 'all';
+
+if ($category === 'all') {
+    $stmt = $pdo->query('SELECT * FROM menu_items WHERE is_custom = FALSE ORDER BY category, name');
+} else {
+    $stmt = $pdo->prepare('SELECT * FROM menu_items WHERE category = ? AND is_custom = FALSE ORDER BY name');
+    $stmt->execute([$category]);
+}
+
+$items = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Add custom items
+$stmt = $pdo->query('SELECT * FROM custom_menu_items ORDER BY category, name');
+$customItems = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+$items = array_merge($items, $customItems);
+
+sendJSON(['success' => true, 'data' => $items], 200);
+?>

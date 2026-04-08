@@ -1,0 +1,38 @@
+<?php
+require_once '../../config/config.php';
+
+// Total orders
+$stmt = $pdo->query('SELECT COUNT(*) as count FROM orders');
+$totalOrders = $stmt->fetch(PDO::FETCH_ASSOC)['count'];
+
+// Total revenue
+$stmt = $pdo->query('SELECT SUM(total_amount) as total FROM orders');
+$totalRevenue = $stmt->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
+
+// Total users
+$stmt = $pdo->query('SELECT COUNT(*) as count FROM users');
+$totalUsers = $stmt->fetch(PDO::FETCH_ASSOC)['count'];
+
+// Average order value
+$avgOrder = $totalOrders > 0 ? $totalRevenue / $totalOrders : 0;
+
+// Payment methods breakdown
+$stmt = $pdo->query('SELECT payment_method, COUNT(*) as count FROM orders GROUP BY payment_method');
+$paymentMethods = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Top sellers
+$stmt = $pdo->query('SELECT item_name, SUM(quantity) as total FROM order_items GROUP BY item_name ORDER BY total DESC LIMIT 5');
+$topSellers = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+sendJSON([
+    'success' => true,
+    'data' => [
+        'total_orders' => (int)$totalOrders,
+        'total_revenue' => (float)$totalRevenue,
+        'total_users' => (int)$totalUsers,
+        'avg_order_value' => (float)$avgOrder,
+        'payment_methods' => $paymentMethods,
+        'top_sellers' => $topSellers
+    ]
+], 200);
+?>

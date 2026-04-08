@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafe Vista | Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Poppins:wght@300;400;500;600&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<!-- =================== SIDEBAR =================== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <h1>CAFE <span>VISTA</span></h1>
+    <p>ADMIN PANEL</p>
+  </div>
+
+  <nav class="sidebar-nav">
+    <span class="nav-label">OVERVIEW</span>
+    <button class="nav-item active" onclick="goTo('dashboard', this)"><span class="icon">📊</span> DASHBOARD</button>
+    <button class="nav-item" onclick="goTo('analytics', this)"><span class="icon">📈</span> ANALYTICS</button>
+
+    <span class="nav-label">OPERATIONS</span>
+    <button class="nav-item" onclick="goTo('orders', this)"><span class="icon">🧾</span> ORDERS <span id="orders-badge" style="margin-left:auto;background:var(--gold);color:var(--bg);font-size:0.62rem;padding:1px 7px;border-radius:10px;font-family:'Oswald',sans-serif;"></span></button>
+    <button class="nav-item" onclick="goTo('menu', this)"><span class="icon">☕</span> MENU ITEMS</button>
+    <button class="nav-item" onclick="goTo('users', this)"><span class="icon">👥</span> USERS</button>
+
+    <span class="nav-label">SYSTEM</span>
+    <button class="nav-item" onclick="goTo('settings', this)"><span class="icon">⚙️</span> SETTINGS</button>
+    <button class="nav-item" onclick="if(confirm('Return to main site?')) window.location.href='index.html'"><span class="icon">🏠</span> MAIN SITE</button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="admin-badge">
+      <div class="admin-avatar" id="admin-av">A</div>
+      <div class="admin-info">
+        <div class="admin-name" id="admin-name">Admin</div>
+        <div class="admin-role">ADMINISTRATOR</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- =================== MAIN =================== -->
+<main class="main">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <button style="display:none;background:none;border:none;color:var(--gold);font-size:1.2rem;cursor:pointer;margin-right:8px;" id="mob-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+    <span class="topbar-title" id="topbar-title">DASHBOARD</span>
+    <div class="topbar-search">
+      <span style="color:var(--muted);font-size:0.85rem;">🔍</span>
+      <input type="text" placeholder="Search orders, items..." id="global-search" oninput="globalSearch(this.value)">
+    </div>
+    <div class="topbar-actions">
+      <button class="topbar-btn live" id="live-btn">● LIVE</button>
+      <button class="topbar-btn" onclick="refreshData()">↺ REFRESH</button>
+    </div>
+  </header>
+
+  <!-- =================== CONTENT =================== -->
+  <div class="content">
+
+    <!-- ===== DASHBOARD PAGE ===== -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-head">
+        <div class="page-head-left">
+          <label>✦ OVERVIEW</label>
+          <h2>DASHBOARD</h2>
+        </div>
+        <div style="font-size:0.78rem; color:var(--muted);" id="dash-date"></div>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🧾</div>
+          <div class="stat-label">TOTAL ORDERS</div>
+          <div class="stat-value" id="stat-orders">0</div>
+          <div class="stat-meta"><span class="up" id="stat-orders-meta">Loading...</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">₱</div>
+          <div class="stat-label">TOTAL REVENUE</div>
+          <div class="stat-value" id="stat-revenue">₱0</div>
+          <div class="stat-meta"><span id="stat-revenue-meta">—</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-label">REGISTERED USERS</div>
+          <div class="stat-value" id="stat-users">0</div>
+          <div class="stat-meta"><span id="stat-users-meta">—</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">☕</div>
+          <div class="stat-label">AVG ORDER VALUE</div>
+          <div class="stat-value" id="stat-avg">₱0</div>
+          <div class="stat-meta"><span id="stat-avg-meta">—</span></div>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW -->
+      <div class="two-col" style="margin-bottom:20px;">
+        <!-- Revenue Bar Chart -->
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">DAILY REVENUE (LAST 7 DAYS)</span>
+            <span style="font-size:0.72rem; color:var(--muted);" id="chart-total-label">—</span>
+          </div>
+          <div class="panel-body">
+            <div class="bar-chart" id="bar-chart"></div>
+          </div>
+        </div>
+        <!-- Payment Method Donut -->
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">PAYMENT METHODS</span>
+          </div>
+          <div class="panel-body">
+            <div style="display:flex; align-items:center; gap:20px;">
+              <div class="donut-wrap">
+                <svg width="110" height="110" viewBox="0 0 110 110">
+                  <circle cx="55" cy="55" r="40" fill="none" stroke="var(--bg-card2)" stroke-width="18"/>
+                  <circle id="donut-cash" cx="55" cy="55" r="40" fill="none" stroke="#c0a16b" stroke-width="18"
+                    stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round"
+                    transform="rotate(-90 55 55)" style="transition:stroke-dashoffset 1s ease"/>
+                  <circle id="donut-gcash" cx="55" cy="55" r="40" fill="none" stroke="#5b8fd9" stroke-width="18"
+                    stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round"
+                    transform="rotate(-90 55 55)" style="transition:stroke-dashoffset 1s ease"/>
+                  <circle id="donut-card" cx="55" cy="55" r="40" fill="none" stroke="#5dab7d" stroke-width="18"
+                    stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round"
+                    transform="rotate(-90 55 55)" style="transition:stroke-dashoffset 1s ease"/>
+                </svg>
+                <div class="donut-center">
+                  <div class="donut-center-val" id="donut-total">0</div>
+                  <div class="donut-center-label">ORDERS</div>
+                </div>
+              </div>
+              <div class="legend-list">
+                <div class="legend-item"><div class="legend-dot" style="background:#c0a16b;"></div><span class="legend-name">Cash</span><span class="legend-pct" id="leg-cash">0%</span></div>
+                <div class="legend-item"><div class="legend-dot" style="background:#5b8fd9;"></div><span class="legend-name">GCash</span><span class="legend-pct" id="leg-gcash">0%</span></div>
+                <div class="legend-item"><div class="legend-dot" style="background:#5dab7d;"></div><span class="legend-name">Card</span><span class="legend-pct" id="leg-card">0%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECENT ORDERS + TOP ITEMS -->
+      <div class="three-col">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">RECENT ORDERS</span>
+            <button class="btn btn-outline btn-sm" onclick="goTo('orders', document.querySelector('[onclick*=orders]'))">VIEW ALL</button>
+          </div>
+          <div class="panel-body" style="padding:0 22px;">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>#</th><th>CUSTOMER</th><th>ITEMS</th><th>TOTAL</th><th>PAYMENT</th></tr></thead>
+                <tbody id="recent-orders-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">TOP SELLERS</span></div>
+          <div class="panel-body" style="padding:0 22px;">
+            <div id="top-sellers"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ANALYTICS PAGE ===== -->
+    <div class="page" id="page-analytics">
+      <div class="page-head">
+        <div class="page-head-left">
+          <label>✦ INSIGHTS</label>
+          <h2>ANALYTICS</h2>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📦</div>
+          <div class="stat-label">TOTAL ITEMS SOLD</div>
+          <div class="stat-value" id="an-items">0</div>
+          <div class="stat-meta">Across all orders</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💵</div>
+          <div class="stat-label">HIGHEST ORDER</div>
+          <div class="stat-value" id="an-highest">₱0</div>
+          <div class="stat-meta">Single transaction</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📅</div>
+          <div class="stat-label">BUSIEST DAY</div>
+          <div class="stat-value" id="an-busiest" style="font-size:1rem;padding-top:4px;">—</div>
+          <div class="stat-meta">Most orders placed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">☕</div>
+          <div class="stat-label">MOST POPULAR</div>
+          <div class="stat-value" id="an-popular" style="font-size:1rem;padding-top:4px;">—</div>
+          <div class="stat-meta">By quantity ordered</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">ALL ORDERS — REVENUE BREAKDOWN</span></div>
+          <div class="panel-body">
+            <div class="bar-chart" id="analytics-bar" style="height:160px;"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">TOP 5 MENU ITEMS</span></div>
+          <div class="panel-body" style="padding:0 22px;">
+            <div id="analytics-top"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:20px;">
+        <div class="panel-head"><span class="panel-title">COMPLETE ORDER HISTORY</span></div>
+        <div class="panel-body" style="padding:0 22px;">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>DATE</th><th>CUSTOMER</th><th>ITEMS</th><th>TOTAL</th><th>PAYMENT</th></tr></thead>
+              <tbody id="analytics-orders-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ORDERS PAGE ===== -->
+    <div class="page" id="page-orders">
+      <div class="page-head">
+        <div class="page-head-left">
+          <label>✦ MANAGE</label>
+          <h2>ORDERS</h2>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="clearAllOrders()">🗑 CLEAR ALL</button>
+      </div>
+
+      <div class="filter-row">
+        <button class="filter-chip active" onclick="filterOrders('all',this)">ALL</button>
+        <button class="filter-chip" onclick="filterOrders('cash',this)">💵 CASH</button>
+        <button class="filter-chip" onclick="filterOrders('gcash',this)">📱 GCASH</button>
+        <button class="filter-chip" onclick="filterOrders('card',this)">💳 CARD</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-body" style="padding:0 22px;">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>DATE & TIME</th><th>CUSTOMER</th><th>ITEMS</th><th>PAYMENT</th><th>TOTAL</th><th>ACTION</th></tr></thead>
+              <tbody id="orders-table-body"></tbody>
+            </table>
+          </div>
+          <div id="orders-empty" style="display:none; text-align:center; padding:60px; color:var(--muted);">
+            <div style="font-size:2rem; margin-bottom:12px;">🧾</div>
+            <p>No orders yet. Orders from the cart page will appear here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MENU PAGE ===== -->
+    <div class="page" id="page-menu">
+      <div class="page-head">
+        <div class="page-head-left">
+          <label>✦ MANAGE</label>
+          <h2>MENU ITEMS</h2>
+        </div>
+        <button class="btn btn-gold" onclick="openAddItemModal()">+ ADD ITEM</button>
+      </div>
+
+      <div class="filter-row" style="margin-bottom:20px;">
+        <button class="filter-chip active" onclick="filterMenuMgmt('all',this)">ALL</button>
+        <button class="filter-chip" onclick="filterMenuMgmt('coffee',this)">☕ COFFEE</button>
+        <button class="filter-chip" onclick="filterMenuMgmt('pastries',this)">🍰 PASTRIES</button>
+      </div>
+
+      <div class="menu-mgmt-grid" id="menu-mgmt-grid"></div>
+    </div>
+
+    <!-- ===== USERS PAGE ===== -->
+    <div class="page" id="page-users">
+      <div class="page-head">
+        <div class="page-head-left">
+          <label>✦ MANAGE</label>
+          <h2>USERS</h2>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="clearAllUsers()">🗑 CLEAR USERS</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-body" style="padding:0 22px;">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>USER</th><th>USERNAME</th><th>EMAIL</th><th>ORDERS</th><th>SPENT</th><th>ACTION</th></tr></thead>
+              <tbody id="users-table-body"></tbody>
+            </table>
+          </div>
+          <div id="users-empty" style="display:none;text-align:center;padding:60px;color:var(--muted);">
+            <div style="font-size:2rem;margin-bottom:12px;">👥</div>
+            <p>No registered users yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SETTINGS PAGE ===== -->
+    <div class="page" id="page-settings">
+      <div class="page-head">
+        <div class="page-head-left">
+          <label>✦ SYSTEM</label>
+          <h2>SETTINGS</h2>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="panel settings-section" style="padding:24px;">
+            <h3>CAFE INFORMATION</h3>
+            <div class="fi" style="margin-bottom:14px;">
+              <label>CAFE NAME</label>
+              <input type="text" id="set-name" value="Cafe Vista">
+            </div>
+            <div class="fi" style="margin-bottom:14px;">
+              <label>TAGLINE</label>
+              <input type="text" id="set-tag" value="Your daily dose of happiness, brewed with love.">
+            </div>
+            <div class="fi" style="margin-bottom:14px;">
+              <label>ADDRESS</label>
+              <input type="text" id="set-addr" value="Manila, Philippines">
+            </div>
+            <div class="fi" style="margin-bottom:14px;">
+              <label>CONTACT NUMBER</label>
+              <input type="text" id="set-phone" value="+63 9XX-XXX-XXXX">
+            </div>
+            <button class="btn btn-gold" onclick="saveSettings()">SAVE CHANGES</button>
+          </div>
+
+          <div class="panel" style="padding:24px;margin-top:16px;">
+            <h3 class="settings-section" style="padding-bottom:0;border-bottom:none;margin-bottom:16px;">PAYMENT METHODS</h3>
+            <div class="toggle-row">
+              <div><div class="toggle-label">Cash on Pickup</div><div class="toggle-sub">Accept cash payments</div></div>
+              <label class="toggle"><input type="checkbox" checked id="tog-cash"><span class="toggle-slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div><div class="toggle-label">GCash</div><div class="toggle-sub">Mobile wallet payment</div></div>
+              <label class="toggle"><input type="checkbox" checked id="tog-gcash"><span class="toggle-slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div><div class="toggle-label">Credit/Debit Card</div><div class="toggle-sub">Card payments via terminal</div></div>
+              <label class="toggle"><input type="checkbox" id="tog-card"><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel" style="padding:24px;margin-bottom:16px;">
+            <h3 class="settings-section" style="padding-bottom:0;border-bottom:none;margin-bottom:16px;">STORE FEATURES</h3>
+            <div class="toggle-row">
+              <div><div class="toggle-label">Online Ordering</div><div class="toggle-sub">Allow customers to place orders</div></div>
+              <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div><div class="toggle-label">Guest Checkout</div><div class="toggle-sub">Allow orders without login</div></div>
+              <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div><div class="toggle-label">Low Stock Alerts</div><div class="toggle-sub">Notify when items run out</div></div>
+              <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div><div class="toggle-label">Maintenance Mode</div><div class="toggle-sub">Temporarily close the shop</div></div>
+              <label class="toggle"><input type="checkbox" id="tog-maint"><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+
+          <div class="panel" style="padding:24px;">
+            <h3 class="settings-section" style="padding-bottom:0;border-bottom:none;margin-bottom:16px;">DATA MANAGEMENT</h3>
+            <p style="font-size:0.78rem;color:var(--muted);margin-bottom:16px;line-height:1.6;">Manage stored data in localStorage. These actions cannot be undone.</p>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <button class="btn btn-danger" onclick="clearAllOrders()">🗑 Clear All Orders</button>
+              <button class="btn btn-danger" onclick="clearAllUsers()">🗑 Clear All Users</button>
+              <button class="btn btn-danger" onclick="clearEverything()">⚠️ Reset Everything</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</main><!-- /main -->
+
+<!-- ADD ITEM MODAL -->
+<div class="modal-overlay" id="add-item-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('add-item-modal')">✕</button>
+    <div class="modal-title">ADD MENU ITEM</div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="fi"><label>ITEM NAME</label><input type="text" id="new-name" placeholder="e.g. Caramel Latte"></div>
+      <div class="fi"><label>DESCRIPTION</label><input type="text" id="new-desc" placeholder="Short description"></div>
+      <div class="form-row-inline">
+        <div class="fi"><label>PRICE (₱)</label><input type="number" id="new-price" placeholder="0" min="0"></div>
+        <div class="fi"><label>CATEGORY</label>
+          <select id="new-cat">
+            <option value="coffee">Coffee</option>
+            <option value="pastries">Pastries</option>
+          </select>
+        </div>
+      </div>
+      <div class="fi"><label>IMAGE URL</label><input type="text" id="new-img" placeholder="https://..."></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('add-item-modal')">CANCEL</button>
+      <button class="btn btn-gold" onclick="saveNewItem()">ADD ITEM</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER DETAIL MODAL -->
+<div class="modal-overlay" id="order-detail-modal">
+  <div class="modal-box" style="max-width:560px;">
+    <button class="modal-close" onclick="closeModal('order-detail-modal')">✕</button>
+    <div class="modal-title">ORDER DETAILS</div>
+    <div id="order-detail-content"></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('order-detail-modal')">CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast-container"></div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

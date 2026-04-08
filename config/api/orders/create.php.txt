@@ -1,0 +1,55 @@
+<?php
+require_once '../../config/config.php';
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    sendJSON(['error' => 'Invalid request method'], 400);
+}
+
+$data = json_decode(file_get_contents('php://input'), true);
+
+$required = ['customer_name', 'payment_method', 'total_amount', 'items'];
+foreach ($required as $field) {
+    if (!isset($data[$field])) {
+        sendJSON(['error' => "Missing field: $field"], 400);
+    }
+}
+
+try {
+    $pdo->beginTransaction();
+    
+    // Insert order
+    $stmt = $pdo->prepare('INSERT INTO orders (customer_name, user_id, payment_method, total_amount) VALUES (?, ?, ?, ?)');
+    $stmt->execute([
+        $data['customer_name'],
+        $data['user_id'] ?? null,
+        $data['payment_method'],
+        $data['total_amount']
+    ]);
+    
+    $orderId = $pdo->lastInsertId();
+    
+    // Insert order items
+    $stmt = $pdo->prepare('INSERT INTO order_items (order_id, item_name, item_price, quantity, details) VALUES (?, ?, ?, ?, ?)');
+    
+    foreach ($data['items'] as $item) {
+        $stmt->execute([
+            $orderId,
+            $item['name'],
+            $item['price'],
+            $item['qty'] ?? 1,
+            $item['details'] ?? ''
+        ]);
+    }
+    
+    $pdo->commit();
+    
+    sendJSON([
+        'success' => true,
+        'message' => 'Order created successfully',
+        'order_id' => $orderId
+    ], 201);
+} catch (PDOException $e) {
+    $pdo->rollBack();
+    sendJSON(['error' => 'Failed to create order: ' . $e->getMessage()], 500);
+}
+?>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafe Vista | Cart & Checkout</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo">CAFE <span>VISTA</span></div>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="menu.html">MENU</a></li>
+    <li><a href="cart.html" class="active">CART</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <span id="nav-user" style="font-size:0.8rem; color:var(--text-muted);"></span>
+    <button class="btn btn-outline" id="nav-login" onclick="window.location.href='login.html'">LOGIN</button>
+    <button class="btn btn-outline" id="nav-logout" style="display:none" onclick="logoutUser()">LOGOUT</button>
+    <button class="cart-icon-btn" onclick="toggleCartSidebar()">
+      🛒 CART <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <p class="page-header-label">✦ REVIEW & CHECKOUT</p>
+  <h1 class="page-header-title">YOUR CART</h1>
+</div>
+
+<!-- CART PAGE BODY -->
+<div class="cart-page">
+
+  <!-- LEFT: CART ITEMS -->
+  <div>
+    <div class="cart-panel">
+      <div class="cart-panel-header">
+        <span class="cart-panel-title">ORDER ITEMS</span>
+        <span class="cart-panel-count" id="item-count">0 items</span>
+      </div>
+      <div class="cart-items-list" id="cart-items-list">
+        <div class="cart-empty-state">
+          <div class="icon">☕</div>
+          <h3>Your cart is empty</h3>
+          <p>Looks like you haven't added anything yet.</p>
+          <a href="menu.html" class="btn btn-primary">BROWSE MENU →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clear cart -->
+    <div style="margin-top:14px; text-align:right;">
+      <button class="btn btn-outline" onclick="confirmClear()" style="font-size:0.78rem; padding:7px 16px; color:var(--red); border-color:rgba(224,85,85,0.4);">
+        🗑 CLEAR CART
+      </button>
+    </div>
+  </div>
+
+  <!-- RIGHT: SUMMARY + CHECKOUT -->
+  <div class="summary-panel">
+    <div class="summary-title">ORDER SUMMARY</div>
+
+    <div class="summary-line">
+      <span>Items (<span id="sum-count">0</span>)</span>
+      <span id="sum-subtotal">₱0.00</span>
+    </div>
+    <div class="summary-line">
+      <span>Service Fee</span>
+      <span>₱0.00</span>
+    </div>
+    <div class="summary-line total">
+      <span>TOTAL</span>
+      <span id="sum-total">₱0.00</span>
+    </div>
+
+    <div class="checkout-divider"></div>
+    <div class="checkout-form-title">CUSTOMER DETAILS</div>
+
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="cust-name" placeholder="Your name">
+    </div>
+
+    <div class="checkout-form-title" style="margin-top:12px;">PAYMENT METHOD</div>
+    <div class="payment-option">
+      <button class="pay-btn active" id="pay-cash" onclick="selectPayment('cash')">💵 CASH</button>
+      <button class="pay-btn" id="pay-gcash" onclick="selectPayment('gcash')">📱 GCASH</button>
+      <button class="pay-btn" id="pay-card" onclick="selectPayment('card')">💳 CARD</button>
+    </div>
+
+    <!-- GCash QR -->
+    <div id="gcash-info" style="display:none; text-align:center; margin-bottom:14px;">
+      <div style="width:120px; height:120px; background:var(--bg-card2); border:1px solid var(--border); border-radius:8px; margin:0 auto 8px; display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:0.75rem;">
+        [QR CODE]
+      </div>
+      <p style="font-size:0.75rem; color:var(--text-muted);">Scan to pay via GCash<br><strong style="color:var(--gold);">09XX-XXX-XXXX</strong></p>
+    </div>
+
+    <button class="btn btn-primary btn-full" onclick="placeOrder()" style="margin-top:8px;">
+      PLACE ORDER →
+    </button>
+
+    <a href="menu.html" class="btn btn-outline btn-full" style="margin-top:10px; text-decoration:none; text-align:center;">
+      ← CONTINUE SHOPPING
+    </a>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>&copy; 2026 <span>Cafe Vista</span>. All Rights Reserved.</p>
+</footer>
+
+<!-- CART SIDEBAR (for mini view) -->
+<div id="cart-sidebar">
+  <div class="sidebar-header">
+    <h2>YOUR CART</h2>
+    <button class="btn btn-outline" onclick="toggleCartSidebar()" style="padding:6px 12px; font-size:0.8rem;">CLOSE</button>
+  </div>
+  <div class="sidebar-body" id="cart-body"></div>
+  <div class="sidebar-footer">
+    <div class="sidebar-total">
+      <span>TOTAL</span>
+      <span id="cart-total">₱0.00</span>
+    </div>
+    <a href="cart.html" class="btn btn-primary btn-full">PROCEED TO CHECKOUT</a>
+  </div>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div class="overlay" id="receipt-modal" style="display:none;">
+  <div class="receipt-modal" id="receipt-content">
+    <div class="receipt-logo">CAFE <span>VISTA</span></div>
+    <p class="receipt-tagline">Official Receipt · Premium Coffee House</p>
+
+    <div class="receipt-info">
+      <div><strong>Date:</strong> <span id="r-date"></span></div>
+      <div><strong>Time:</strong> <span id="r-time"></span></div>
+      <div><strong>Customer:</strong> <span id="r-name"></span></div>
+      <div><strong>Payment:</strong> <span id="r-payment"></span></div>
+    </div>
+
+    <hr class="receipt-divider">
+    <div style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:#888; margin-bottom:6px;">
+      <span>ITEM</span><span>QTY</span><span>AMT</span>
+    </div>
+    <div id="r-items"></div>
+    <hr class="receipt-divider">
+
+    <div class="receipt-total-row">
+      <span>TOTAL (<span id="r-count">0</span> items)</span>
+      <span id="r-total">₱0.00</span>
+    </div>
+
+    <p class="receipt-thank">"Thank you for visiting Cafe Vista!<br>See you again soon. ☕"</p>
+
+    <div class="receipt-btns">
+      <button class="btn btn-primary" style="flex:1" onclick="window.print()">🖨 PRINT</button>
+      <button class="btn btn-outline" style="flex:1" onclick="closeReceipt()">CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<script src="cart.js"></script>
+<script src="cart-page.js"></script>
+</body>
+</html>

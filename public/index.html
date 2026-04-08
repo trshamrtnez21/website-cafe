@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafe Vista | Premium Coffee House</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo">CAFE <span>VISTA</span></div>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html" class="active">HOME</a></li>
+    <li><a href="menu.html">MENU</a></li>
+    <li><a href="cart.html">CART</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <span id="nav-user" style="font-size:0.8rem; color:var(--text-muted);"></span>
+    <button class="btn btn-outline" id="nav-login" onclick="window.location.href='login.html'">LOGIN</button>
+    <button class="btn btn-outline" id="nav-logout" style="display:none" onclick="logoutUser()">LOGOUT</button>
+    <button class="cart-icon-btn" onclick="toggleCartSidebar()">
+      🛒 CART <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Est. 2020 · Manila, Philippines</p>
+    <h1 class="hero-title">CAFE <span>VISTA</span></h1>
+    <p class="hero-sub">Your daily dose of happiness, brewed with love.</p>
+    <div class="hero-actions">
+      <a href="menu.html" class="btn btn-primary">EXPLORE MENU →</a>
+      <a href="login.html" class="btn btn-outline">ORDER NOW</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>SCROLL</span>
+    <span>↓</span>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<div class="about-strip">
+  <div class="about-strip-item">
+    <div class="strip-icon">☕</div>
+    <div class="strip-title">Premium Beans</div>
+    <p class="strip-text">Sourced from the finest highland farms in Benguet and Sagada.</p>
+  </div>
+  <div class="about-strip-item">
+    <div class="strip-icon">🍞</div>
+    <div class="strip-title">Fresh Daily</div>
+    <p class="strip-text">All pastries and treats baked fresh every morning in our kitchen.</p>
+  </div>
+  <div class="about-strip-item">
+    <div class="strip-icon">🌿</div>
+    <div class="strip-title">Artisan Craft</div>
+    <p class="strip-text">Every cup is hand-crafted by our trained baristas with care.</p>
+  </div>
+</div>
+
+<!-- FEATURED DRINKS -->
+<section class="featured-section">
+  <div class="section-header">
+    <p class="section-label">✦ Our Finest Picks</p>
+    <h2 class="section-title">BESTSELLERS</h2>
+    <div class="section-divider"></div>
+    <p class="section-sub">Crowd favorites, crafted to perfection.</p>
+  </div>
+
+  <div class="featured-grid">
+    <div class="featured-card" onclick="window.location.href='menu.html'">
+      <img class="featured-card-img" src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500" alt="Cappuccino">
+      <div class="featured-card-body">
+        <div class="featured-card-tag">Coffee Series</div>
+        <div class="featured-card-name">Cappuccino</div>
+        <p class="featured-card-desc">Velvety steamed milk over a rich double espresso shot.</p>
+        <span class="featured-card-price">from ₱160</span>
+      </div>
+    </div>
+
+    <div class="featured-card" onclick="window.location.href='menu.html'">
+      <img class="featured-card-img" src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=500" alt="Dark Mocha">
+      <div class="featured-card-body">
+        <div class="featured-card-tag">Coffee Series</div>
+        <div class="featured-card-name">Dark Mocha</div>
+        <p class="featured-card-desc">Intense cocoa meets bold espresso — a classic indulgence.</p>
+        <span class="featured-card-price">from ₱185</span>
+      </div>
+    </div>
+
+    <div class="featured-card" onclick="window.location.href='menu.html'">
+      <img class="featured-card-img" src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=500" alt="Matcha Latte">
+      <div class="featured-card-body">
+        <div class="featured-card-tag">Coffee Series</div>
+        <div class="featured-card-name">Matcha Latte</div>
+        <p class="featured-card-desc">Ceremonial-grade matcha swirled into creamy oat milk.</p>
+        <span class="featured-card-price">from ₱170</span>
+      </div>
+    </div>
+
+    <div class="featured-card" onclick="window.location.href='menu.html'">
+      <img class="featured-card-img" src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=500" alt="Lava Cake">
+      <div class="featured-card-body">
+        <div class="featured-card-tag">Pastries & Treats</div>
+        <div class="featured-card-name">Lava Cake</div>
+        <p class="featured-card-desc">Warm chocolate center with a perfectly crisp shell.</p>
+        <span class="featured-card-price">₱220</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <a href="menu.html" class="btn btn-outline">VIEW FULL MENU →</a>
+  </div>
+</section>
+
+<!-- ATMOSPHERE -->
+<section class="atmosphere">
+  <div class="atmosphere-bg"></div>
+  <div class="atmosphere-content">
+    <p class="atmosphere-quote">"Good coffee is a pleasure. Good friends are a treasure."</p>
+    <p class="atmosphere-author">— CAFE VISTA PHILOSOPHY</p>
+    <div style="margin-top:28px;">
+      <a href="menu.html" class="btn btn-primary">ORDER NOW</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>&copy; 2026 <span>Cafe Vista</span>. All Rights Reserved. Brewed with ❤️ in Manila.</p>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div id="cart-sidebar">
+  <div class="sidebar-header">
+    <h2>YOUR CART</h2>
+    <button class="btn btn-outline" onclick="toggleCartSidebar()" style="padding:6px 12px; font-size:0.8rem;">CLOSE</button>
+  </div>
+  <div class="sidebar-body" id="cart-body"></div>
+  <div class="sidebar-footer">
+    <div class="sidebar-total">
+      <span>TOTAL</span>
+      <span id="cart-total">₱0.00</span>
+    </div>
+    <a href="cart.html" class="btn btn-primary btn-full">PROCEED TO CHECKOUT</a>
+  </div>
+</div>
+
+<script src="cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<?php
+require_once '../../config/config.php';
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    sendJSON(['error' => 'Invalid request method'], 400);
+}
+
+$data = json_decode(file_get_contents('php://input'), true);
+$action = $data['action'] ?? null;
+
+try {
+    if ($action === 'orders') {
+        $pdo->query('DELETE FROM order_items');
+        $pdo->query('DELETE FROM orders');
+        sendJSON(['success' => true, 'message' => 'All orders cleared'], 200);
+    } elseif ($action === 'users') {
+        $pdo->query('DELETE FROM users');
+        sendJSON(['success' => true, 'message' => 'All users cleared'], 200);
+    } elseif ($action === 'all') {
+        $pdo->query('DELETE FROM order_items');
+        $pdo->query('DELETE FROM orders');
+        $pdo->query('DELETE FROM users');
+        $pdo->query('DELETE FROM custom_menu_items');
+        sendJSON(['success' => true, 'message' => 'All data cleared'], 200);
+    } else {
+        sendJSON(['error' => 'Invalid action'], 400);
+    }
+} catch (PDOException $e) {
+    sendJSON(['error' => 'Failed to clear data'], 500);
+}
+?>

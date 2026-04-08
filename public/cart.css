@@ -1,0 +1,282 @@
+/* =============================================
+   CAFE VISTA — CART PAGE STYLES (cart.css)
+   ============================================= */
+
+/* ---- CART PAGE LAYOUT ---- */
+.cart-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 40px 100px;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ---- PAGE HEADER ---- */
+.page-header {
+  padding: 48px 40px 32px;
+  border-bottom: 1px solid var(--border);
+}
+.page-header-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 5px;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.page-header-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+/* ---- CART ITEMS PANEL ---- */
+.cart-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.cart-panel-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cart-panel-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+.cart-panel-count { font-size: 0.8rem; color: var(--text-muted); }
+
+.cart-items-list { padding: 8px 24px; }
+
+/* Full page cart item row */
+.cart-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.cart-row:last-child { border-bottom: none; }
+
+.cr-img {
+  width: 70px;
+  height: 70px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--bg-card2);
+}
+
+.cr-info { flex: 1; min-width: 0; }
+.cr-name {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  color: var(--cream);
+  margin-bottom: 3px;
+}
+.cr-details { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px; }
+.cr-unit-price { font-size: 0.8rem; color: var(--text-muted); }
+
+.cr-qty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.cr-qty-btn {
+  width: 28px; height: 28px;
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.cr-qty-btn:hover { border-color: var(--gold); color: var(--gold); }
+.cr-qty-num { font-family: 'Oswald', sans-serif; font-size: 1rem; color: var(--cream); min-width: 24px; text-align: center; }
+
+.cr-subtotal {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  color: var(--gold);
+  min-width: 80px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.cr-remove {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: var(--transition);
+  padding: 4px;
+}
+.cr-remove:hover { color: var(--red); }
+
+.cart-empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-muted);
+}
+.cart-empty-state .icon { font-size: 3rem; margin-bottom: 14px; }
+.cart-empty-state h3 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.2rem;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+.cart-empty-state p { font-size: 0.88rem; margin-bottom: 20px; }
+
+/* ---- ORDER SUMMARY PANEL ---- */
+.summary-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  position: sticky;
+  top: 100px;
+}
+
+.summary-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.summary-line.total {
+  color: var(--cream);
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.15rem;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: 6px;
+}
+.summary-line.total span:last-child { color: var(--gold); }
+
+.checkout-divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+/* ---- CHECKOUT FORM ---- */
+.checkout-form-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.payment-option {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.pay-btn {
+  flex: 1;
+  padding: 9px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.pay-btn.active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(192,161,107,0.1);
+}
+
+/* ---- RECEIPT MODAL ---- */
+.receipt-modal {
+  background: #fff;
+  color: #222;
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  width: 100%;
+  max-width: 400px;
+  animation: slideUp 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.receipt-logo {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-align: center;
+  color: #222;
+  margin-bottom: 2px;
+}
+.receipt-logo span { color: var(--gold-dark); }
+.receipt-tagline { text-align: center; font-size: 0.75rem; color: #888; margin-bottom: 20px; }
+
+.receipt-info { font-size: 0.82rem; color: #555; line-height: 1.8; margin-bottom: 14px; }
+
+.receipt-divider { border: none; border-top: 1px dashed #ccc; margin: 14px 0; }
+
+.receipt-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  padding: 4px 0;
+  color: #444;
+}
+
+.receipt-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.2rem;
+  color: #111;
+  margin-top: 10px;
+}
+.receipt-total-row span:last-child { color: var(--gold-dark); }
+
+.receipt-thank {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: #888;
+  margin-top: 18px;
+}
+
+.receipt-btns { display: flex; gap: 10px; margin-top: 20px; }
+
+@media (max-width: 900px) {
+  .cart-page { grid-template-columns: 1fr; padding: 40px 20px 80px; }
+  .page-header { padding: 36px 20px 24px; }
+  .summary-panel { position: static; }
+}
+
+@media print {
+  body * { visibility: hidden; }
+  .receipt-modal, .receipt-modal * { visibility: visible; }
+  .receipt-modal { position: absolute; top: 0; left: 0; width: 100%; box-shadow: none; }
+  .receipt-btns { display: none; }
+}

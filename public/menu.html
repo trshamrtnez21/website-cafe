@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafe Vista | Menu</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo">CAFE <span>VISTA</span></div>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="menu.html" class="active">MENU</a></li>
+    <li><a href="cart.html">CART</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <span id="nav-user" style="font-size:0.8rem; color:var(--text-muted);"></span>
+    <button class="btn btn-outline" id="nav-login" onclick="window.location.href='login.html'">LOGIN</button>
+    <button class="btn btn-outline" id="nav-logout" style="display:none" onclick="logoutUser()">LOGOUT</button>
+     <button class="cart-icon-btn" onclick="toggleCartSidebar()">
+      🛒 CART <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <p class="page-hero-label">✦ CAFE VISTA</p>
+    <h1 class="page-hero-title">OUR MENU</h1>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterCategory('all', this)">ALL</button>
+  <button class="filter-btn" onclick="filterCategory('coffee', this)">☕ COFFEE</button>
+  <button class="filter-btn" onclick="filterCategory('pastries', this)">🍰 PASTRIES</button>
+  <div class="search-wrap">
+    <input class="search-input" id="search-input" type="text" placeholder="🔍 Search menu..." oninput="handleSearch()">
+  </div>
+</div>
+
+<!-- MENU CONTENT -->
+<main class="menu-main">
+
+  <!-- COFFEE SECTION -->
+  <section class="menu-section" id="section-coffee">
+    <h3 class="menu-section-title">✦ COFFEE SERIES</h3>
+    <div class="menu-grid" id="grid-coffee"></div>
+  </section>
+
+  <!-- PASTRIES SECTION -->
+  <section class="menu-section" id="section-pastries">
+    <h3 class="menu-section-title">✦ PASTRIES & TREATS</h3>
+    <div class="menu-grid" id="grid-pastries"></div>
+  </section>
+
+  <p id="no-results" style="text-align:center; color:var(--text-muted); display:none; padding:40px 0;">
+    No items found for your search.
+  </p>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>&copy; 2026 <span>Cafe Vista</span>. All Rights Reserved.</p>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div id="cart-sidebar">
+  <div class="sidebar-header">
+    <h2>YOUR CART</h2>
+    <button class="btn btn-outline" onclick="toggleCartSidebar()" style="padding:6px 12px; font-size:0.8rem;">CLOSE</button>
+  </div>
+  <div class="sidebar-body" id="cart-body"></div>
+  <div class="sidebar-footer">
+    <div class="sidebar-total">
+      <span>TOTAL</span>
+      <span id="cart-total">₱0.00</span>
+    </div>
+    <a href="cart.html" class="btn btn-primary btn-full">PROCEED TO CHECKOUT</a>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="overlay" id="product-modal" style="display:none;" onclick="closeModal(event)">
+  <div class="product-modal-card" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeProductModal()">×</button>
+    <img id="pm-img" class="pm-img" src="" alt="">
+    <div class="pm-body">
+      <p class="pm-tag" id="pm-tag"></p>
+      <h2 class="pm-name" id="pm-name"></h2>
+      <p class="pm-desc" id="pm-desc"></p>
+
+      <div class="pm-options" id="pm-options"></div>
+
+      <div class="pm-price" id="pm-price"></div>
+      <div class="pm-actions">
+        <button class="btn btn-primary" style="flex:1" onclick="addFromModal()">ADD TO CART</button>
+        <button class="btn btn-outline" onclick="closeProductModal()">CLOSE</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="cart.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>
